@@ -78,7 +78,7 @@ Ikuti langkah-langkah ini secara berurutan:
     * Ini mencegah error CORS atau path gambar yang kadang terjadi jika membuka file langsung (`file://...`).
 
 ### Tips Tambahan:
-Jika folder `node_modules` belum ada di komputer Anda, menjalankan perintah `npm install` (sesuai langkah di atas) adalah hal yang wajib. Ini akan mendownload semua "alat" (library) yang kita gunakan seperti Express, Multer, MySQL2, dll ke dalam folder proyek Anda.
+1. Jika folder `node_modules` belum ada di komputer Anda, menjalankan perintah `npm install` (sesuai langkah di atas) adalah hal yang wajib. Ini akan mendownload semua "alat" (library) yang kita gunakan seperti Express, Multer, MySQL2, dll ke dalam folder proyek Anda.
 ---
 
 ## 📦 Struktur Folder
