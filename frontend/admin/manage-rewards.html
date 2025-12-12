@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Hadiah - Admin</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+          <a href="manage-books.html"><i class="fas fa-book"></i> <span>Kelola Buku</span></a>
+          <a href="members.html"><i class="fas fa-users"></i> <span>Kelola Anggota</span></a>
+          <a href="../staff/return.html"><i class="fas fa-undo"></i> <span>Pengembalian</span></a>
+          <a href="fines.html"><i class="fas fa-hand-holding-usd"></i> <span>Denda</span></a>
+          <a href="manage-rewards.html" class="active"><i class="fas fa-gift"></i> <span>Hadiah</span></a>
+          <a href="reports.html"><i class="fas fa-chart-line"></i> <span>Laporan</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Program Loyalty</h1>
+          <div class="user-profile">
+              <span id="adminName" style="font-weight:600;">Admin</span>
+          </div>
+      </div>
+
+      <div class="tab-container">
+          <button class="tab-btn active" onclick="switchTab('items')">
+              <i class="fas fa-box-open"></i> Daftar Hadiah
+          </button>
+          <button class="tab-btn" onclick="switchTab('claims')">
+              <i class="fas fa-tasks"></i> Permintaan Klaim
+          </button>
+      </div>
+
+      <div id="tab-items" class="tab-content active">
+          <button class="search-btn" onclick="openModal()" style="margin-bottom:20px;">
+              <i class="fas fa-plus"></i> Tambah Hadiah Baru
+          </button>
+
+          <div class="reward-grid" id="rewardList">
+              </div>
+      </div>
+
+      <div id="tab-claims" class="tab-content">
+          <div class="table-responsive">
+              <table class="custom-table" id="claimsTable">
+                  <thead>
+                      <tr>
+                          <th>Tanggal</th>
+                          <th>Member</th>
+                          <th>Hadiah</th>
+                          <th>Status</th>
+                          <th>Aksi</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr><td colspan="5" style="text-align:center; padding:30px;">Memuat data...</td></tr>
+                  </tbody>
+              </table>
+          </div>
+      </div>
+
+  </div>
+
+  <div id="addModal" class="modal">
+      <div class="modal-admin-content" style="max-width: 400px;">
+          <span class="close-btn" onclick="closeModal()">&times;</span>
+          <h3 style="color:var(--harvard-crimson); margin-bottom:20px;">Tambah Item</h3>
+          
+          <form id="addRewardForm">
+              <div class="admin-form-group">
+                  <label>Nama Hadiah</label>
+                  <input type="text" name="name" required placeholder="Contoh: Notebook Eksklusif">
+              </div>
+              <div class="admin-form-group">
+                  <label>Poin Dibutuhkan</label>
+                  <input type="number" name="points_required" required placeholder="100">
+              </div>
+              <div class="admin-form-group">
+                  <label>Deskripsi</label>
+                  <textarea name="description" rows="2" placeholder="Keterangan singkat..."></textarea>
+              </div>
+              <button type="submit" class="search-btn" style="width:100%;">Simpan</button>
+          </form>
+      </div>
+  </div>
+
+  <script src="../js/manageRewards.js"></script>
+  <script>
+      const u = JSON.parse(localStorage.getItem("user"));
+      if(u) document.getElementById("adminName").innerText = u.name;
+
+      function logout() {
+          if(confirm("Yakin ingin keluar?")) {
+              localStorage.clear();
+              window.location.href = "../login.html";
+          }
+      }
+  </script>
+</body>
+</html>

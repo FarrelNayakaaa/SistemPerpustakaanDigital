@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pinjaman Aktif - E-Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>E-Library</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+          <a href="katalog.html"><i class="fas fa-book"></i> <span>Katalog Buku</span></a>
+          <a href="pinjaman.html" class="active"><i class="fas fa-book-reader"></i> <span>Pinjaman Aktif</span></a>
+          <a href="riwayat.html"><i class="fas fa-history"></i> <span>Riwayat</span></a>
+          <a href="denda.html"><i class="fas fa-money-bill-wave"></i> <span>Tagihan</span></a>
+          <a href="reward.html"><i class="fas fa-gift"></i> <span>Reward</span></a>
+          <a href="profil.html"><i class="fas fa-user"></i> <span>Profil Saya</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Pinjaman Aktif</h1>
+          <div class="user-profile">
+              <span id="memberName" style="font-weight:600;">Member</span>
+          </div>
+      </div>
+
+      <div class="table-responsive">
+          <table class="custom-table" id="loanTable">
+              <thead>
+                  <tr>
+                      <th>Judul Buku</th>
+                      <th>Tgl Pinjam</th>
+                      <th>Jatuh Tempo</th>
+                      <th>Denda</th>
+                      <th>Status / Aksi</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  </tbody>
+          </table>
+      </div>
+
+      <div id="emptyMsg" class="empty-state" style="display:none;">
+          <i class="fas fa-book-open" style="font-size:2rem; margin-bottom:10px;"></i>
+          <p>Anda tidak sedang meminjam buku apapun.</p>
+          <a href="katalog.html" style="color:var(--crimson-glow);">Cari buku sekarang &rarr;</a>
+      </div>
+
+  </div>
+
+  <script src="../js/pinjaman.js"></script>
+</body>
+</html>

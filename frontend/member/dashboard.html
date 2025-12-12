@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Academic Portal</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>E-Library</h2>
+      
+      <div class="menu-items">
+          <a href="dashboard.html" class="active"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+          <a href="katalog.html"><i class="fas fa-book"></i> <span>Katalog Buku</span></a>
+          <a href="pinjaman.html"><i class="fas fa-book-reader"></i> <span>Pinjaman Aktif</span></a>
+          <a href="riwayat.html"><i class="fas fa-history"></i> <span>Riwayat</span></a>
+          <a href="denda.html"><i class="fas fa-money-bill-wave"></i> <span>Tagihan</span></a>
+          <a href="reward.html"><i class="fas fa-gift"></i> <span>Reward</span></a>
+          <a href="profil.html"><i class="fas fa-user"></i> <span>Profil Saya</span></a>
+      </div>
+
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <div>
+              <h1>Welcome Back,</h1>
+              <p style="color:#888;">Academic Dashboard Panel</p>
+          </div>
+
+          <div class="user-profile">
+              <span id="memberName" style="font-weight:600;">Student Name</span>
+              
+              <div class="notif-container" onclick="toggleNotif()">
+                  <i class="fas fa-bell"></i>
+                  <span class="badge" id="notifBadge">0</span>
+                  
+                  <div class="notif-dropdown" id="notifList">
+                      <div class="notif-empty">No notifications</div>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="stats-container">
+          <div class="stat-card">
+              <div class="stat-label">Total Poin</div>
+              <div class="stat-value" id="points">0</div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-label">Pinjaman Aktif</div>
+              <div class="stat-value">
+                  <span id="activeLoans">0</span> / <span id="maxLoans">3</span>
+              </div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-label">Tagihan Denda</div>
+              <div class="stat-value" style="color:#ff4d6d;" id="unpaidFinesVal">Rp 0</div>
+              <div id="fineNotice" class="fine-alert"></div>
+          </div>
+      </div>
+
+      <h3 class="section-title">Quick Access</h3>
+      <div class="menu-grid">
+          <a href="katalog.html" class="menu-card">
+              <i class="fas fa-search"></i>
+              <span>Cari Buku</span>
+          </a>
+          <a href="pinjaman.html" class="menu-card">
+              <i class="fas fa-bookmark"></i>
+              <span>Buku Saya</span>
+          </a>
+          <a href="denda.html" class="menu-card">
+              <i class="fas fa-wallet"></i>
+              <span>Bayar Denda</span>
+          </a>
+          <a href="reward.html" class="menu-card">
+              <i class="fas fa-trophy"></i>
+              <span>Tukar Poin</span>
+          </a>
+      </div>
+
+  </div>
+
+  <script src="../js/memberDashboard.js"></script>
+  <script src="../js/notification.js"></script>
+</body>
+</html>

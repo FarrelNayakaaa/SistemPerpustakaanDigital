@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tagihan & Denda - E-Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>E-Library</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+          <a href="katalog.html"><i class="fas fa-book"></i> <span>Katalog Buku</span></a>
+          <a href="pinjaman.html"><i class="fas fa-book-reader"></i> <span>Pinjaman Aktif</span></a>
+          <a href="riwayat.html"><i class="fas fa-history"></i> <span>Riwayat</span></a>
+          <a href="denda.html" class="active"><i class="fas fa-money-bill-wave"></i> <span>Tagihan</span></a>
+          <a href="reward.html"><i class="fas fa-gift"></i> <span>Reward</span></a>
+          <a href="profil.html"><i class="fas fa-user"></i> <span>Profil Saya</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Tagihan & Denda</h1>
+          <div class="user-profile">
+              <span id="memberName" style="font-weight:600;">Member</span>
+          </div>
+      </div>
+
+      <div id="fineList">
+          <div class="notif-empty">Memuat data tagihan...</div>
+      </div>
+
+  </div>
+
+  <div id="payModal" class="modal">
+      <div class="modal-content">
+          <h3 style="color: var(--harvard-crimson); margin-bottom: 10px;">Metode Pembayaran</h3>
+          <p>Total Bayar: <span id="modalAmount" style="font-weight:bold; font-size:1.2rem;"></span></p>
+          <hr style="border-color:#333; margin: 20px 0;">
+          
+          <div class="payment-options">
+              <button onclick="processPayment('transfer')">
+                  <i class="fas fa-university"></i> Transfer Bank (VA)
+              </button>
+              <button onclick="processPayment('gopay')">
+                  <i class="fas fa-wallet"></i> GoPay / QRIS
+              </button>
+              <button onclick="processPayment('ovo')">
+                  <i class="fas fa-mobile-alt"></i> OVO
+              </button>
+          </div>
+          
+          <button onclick="closeModal()" style="background:transparent; color:#888; border:none; margin-top:15px; cursor:pointer;">Batal</button>
+      </div>
+  </div>
+
+  <script src="../js/memberFines.js"></script>
+</body>
+</html>

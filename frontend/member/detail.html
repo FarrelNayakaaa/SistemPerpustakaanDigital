@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Detail Buku - E-Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>E-Library</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+          <a href="katalog.html"><i class="fas fa-book"></i> <span>Katalog Buku</span></a>
+          <a href="pinjaman.html"><i class="fas fa-book-reader"></i> <span>Pinjaman Aktif</span></a>
+          <a href="riwayat.html"><i class="fas fa-history"></i> <span>Riwayat</span></a>
+          <a href="denda.html"><i class="fas fa-money-bill-wave"></i> <span>Tagihan</span></a>
+          <a href="reward.html"><i class="fas fa-gift"></i> <span>Reward</span></a>
+          <a href="profil.html"><i class="fas fa-user"></i> <span>Profil Saya</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <a href="katalog.html" class="btn-back">
+          <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Kembali ke Katalog
+      </a>
+
+      <div class="detail-grid">
+          
+          <div class="detail-cover-container">
+              <img src="" id="bookCover" alt="Cover Buku" class="detail-cover" 
+                   onerror="this.onerror=null;this.src='https://placehold.co/300x450/1a1a1a/ffffff?text=No+Cover'">
+          </div>
+
+          <div class="detail-info">
+              <h1 id="title">Memuat Judul...</h1>
+              <div class="detail-meta">
+                  <span id="year">-</span> • <span id="authors">-</span>
+              </div>
+
+              <table class="info-table">
+                  <tr><td>ISBN</td><td>: <span id="isbn">-</span></td></tr>
+                  <tr><td>Penerbit</td><td>: <span id="publisher">-</span></td></tr>
+                  <tr><td>Kategori</td><td>: <span id="categories">-</span></td></tr>
+              </table>
+
+              <p class="detail-desc" id="description">Deskripsi...</p>
+
+              <div class="availability-box" id="availabilityBox">
+                  <div>
+                      <h4 style="margin:0 0 5px 0;">Stok Buku Fisik</h4>
+                      <small id="stockStatusText">Memuat...</small>
+                  </div>
+                  <div class="stock-count" id="stockCount">-</div>
+              </div>
+
+              <div class="action-buttons">
+                  <button id="borrowBtn" class="btn-action btn-borrow" style="display:none;">
+                      <i class="fas fa-hand-holding"></i> Pinjam Buku
+                  </button>
+                  <button id="reserveBtn" class="btn-action btn-reserve" style="display:none;">
+                      <i class="fas fa-clock"></i> Reservasi
+                  </button>
+                  <button id="readEbookBtn" class="btn-action btn-ebook" style="display:none;">
+                      <i class="fas fa-tablet-alt"></i> Baca E-Book
+                  </button>
+                  <button id="downloadEbookBtn" class="btn-action btn-download" style="display:none;">
+                      <i class="fas fa-download"></i> Download PDF
+                  </button>
+              </div>
+              
+              <div id="message" style="margin-top: 20px; font-weight: bold;"></div>
+          </div>
+      </div>
+  </div>
+
+  <script src="../js/detail.js"></script>
+</body>
+</html>

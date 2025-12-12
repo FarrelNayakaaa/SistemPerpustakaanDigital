@@ -1,0 +1,1 @@
+router.get('/dashboard/member', auth, getMemberDashboard);

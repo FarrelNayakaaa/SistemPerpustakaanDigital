@@ -1,0 +1,1 @@
+router.get('/dashboard/admin', auth, admin, getAdminDashboard);

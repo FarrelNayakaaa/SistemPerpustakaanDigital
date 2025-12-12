@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Denda - Admin</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+          <a href="manage-books.html"><i class="fas fa-book"></i> <span>Kelola Buku</span></a>
+          <a href="members.html"><i class="fas fa-users"></i> <span>Kelola Anggota</span></a>
+          <a href="../staff/return.html"><i class="fas fa-undo"></i> <span>Pengembalian</span></a>
+          <a href="fines.html" class="active"><i class="fas fa-hand-holding-usd"></i> <span>Denda</span></a>
+          <a href="manage-rewards.html"><i class="fas fa-gift"></i> <span>Hadiah</span></a>
+          <a href="reports.html"><i class="fas fa-chart-line"></i> <span>Laporan</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Pembayaran Denda</h1>
+          <div class="user-profile">
+              <span id="adminName" style="font-weight:600;">Admin</span>
+          </div>
+      </div>
+
+      <h1 class="page-title-elegant">Financial Center</h1>
+      <p class="page-subtitle">Ketik nama member untuk melihat tagihan</p>
+
+      <div class="fine-search-section">
+          
+          <div class="search-glass-wrapper">
+              <i class="fas fa-search search-icon-deco"></i>
+              <input type="text" id="keyword" class="search-input-clean" 
+                     placeholder="Ketik Nama Member (contoh: Budi)..." autocomplete="off">
+          </div>
+
+          <div id="searchResults" class="search-results-dropdown">
+              </div>
+
+      </div>
+
+      <div id="memberPanel" class="member-pay-card">
+          <div class="member-details">
+              <h3 id="memName">-</h3>
+              <p><i class="fas fa-envelope"></i> <span id="memEmail">-</span></p>
+              <p><i class="fas fa-id-card"></i> <span id="memCode">-</span></p>
+          </div>
+          <div class="total-bill-box">
+              <div class="bill-label">Total Tunggakan</div>
+              <div class="bill-amount" id="grandTotal">Rp 0</div>
+              <p style="color:#aaa; font-size:0.8rem; font-style:italic;">*Klik 'Bayar' di tabel bawah untuk melunasi</p>
+          </div>
+      </div>
+
+      <div class="table-responsive">
+          <table class="custom-table" id="fineTable">
+              <thead>
+                  <tr>
+                      <th>Judul Buku</th>
+                      <th>Tgl Kembali</th>
+                      <th>Nominal Denda</th>
+                      <th>Aksi</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr><td colspan="4" style="text-align:center; padding:30px; color:#888;">Pilih member untuk melihat rincian.</td></tr>
+              </tbody>
+          </table>
+      </div>
+
+  </div>
+
+  <script src="../js/manageFines.js"></script>
+  <script>
+      const u = JSON.parse(localStorage.getItem("user"));
+      if(u) document.getElementById("adminName").innerText = u.name;
+
+      function logout() {
+          if(confirm("Yakin ingin keluar?")) {
+              localStorage.clear();
+              window.location.href = "../login.html";
+          }
+      }
+  </script>
+</body>
+</html>

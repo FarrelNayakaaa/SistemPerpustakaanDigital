@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Katalog Buku - E-Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>E-Library</h2>
+      
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+          <a href="katalog.html" class="active"><i class="fas fa-book"></i> <span>Katalog Buku</span></a>
+          <a href="pinjaman.html"><i class="fas fa-book-reader"></i> <span>Pinjaman Aktif</span></a>
+          <a href="riwayat.html"><i class="fas fa-history"></i> <span>Riwayat</span></a>
+          <a href="denda.html"><i class="fas fa-money-bill-wave"></i> <span>Tagihan</span></a>
+          <a href="reward.html"><i class="fas fa-gift"></i> <span>Reward</span></a>
+          <a href="profil.html"><i class="fas fa-user"></i> <span>Profil Saya</span></a>
+      </div>
+
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Katalog Perpustakaan</h1>
+          <div class="user-profile">
+              <span id="memberName" style="font-weight:600;">Member</span>
+          </div>
+      </div>
+
+      <div class="search-container">
+          <i class="fas fa-search" style="color: var(--text-gray);"></i>
+          <input type="text" id="searchInput" placeholder="Cari judul, penulis, atau ISBN...">
+          <button class="search-btn" onclick="searchBooks()">Cari</button>
+      </div>
+
+      <div id="loading" style="text-align:center; display:none; color:white;">Memuat buku...</div>
+      
+      <div class="book-grid" id="bookList">
+          </div>
+
+  </div>
+
+  <script src="../js/katalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - E-Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <div class="menu-items">
+          <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+          <a href="manage-books.html"><i class="fas fa-book"></i> <span>Kelola Buku</span></a>
+          <a href="members.html"><i class="fas fa-users"></i> <span>Kelola Anggota</span></a>
+          <a href="../staff/return.html"><i class="fas fa-undo"></i> <span>Pengembalian</span></a>
+          <a href="fines.html"><i class="fas fa-hand-holding-usd"></i> <span>Denda</span></a>
+          <a href="manage-rewards.html"><i class="fas fa-gift"></i> <span>Hadiah</span></a>
+          <a href="reports.html"><i class="fas fa-chart-line"></i> <span>Laporan</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <div>
+              <h1>Dashboard Overview</h1>
+              <p style="color:#888;">Selamat bertugas, <span id="adminName">Admin</span></p>
+          </div>
+      </div>
+
+      <div class="stats-container">
+          <div class="stat-card">
+              <div class="stat-label">Total Buku</div>
+              <div class="stat-value" id="totalBooks">-</div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-label">Anggota Aktif</div>
+              <div class="stat-value" id="totalMembers">-</div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-label">Sedang Dipinjam</div>
+              <div class="stat-value" id="activeLoans">-</div>
+          </div>
+          <div class="stat-card">
+              <div class="stat-label">Total Denda</div>
+              <div class="stat-value" style="color:var(--crimson-glow);" id="totalFines">-</div>
+          </div>
+      </div>
+
+      <h3 class="section-title">Akses Cepat</h3>
+      <div class="menu-grid">
+          <a href="../staff/return.html" class="menu-card">
+              <i class="fas fa-exchange-alt"></i>
+              <span>Proses Pengembalian</span>
+          </a>
+          <a href="manage-books.html" class="menu-card">
+              <i class="fas fa-plus-circle"></i>
+              <span>Tambah Buku Baru</span>
+          </a>
+          <a href="fines.html" class="menu-card">
+              <i class="fas fa-cash-register"></i>
+              <span>Pembayaran Denda</span>
+          </a>
+          <a href="reports.html" class="menu-card">
+              <i class="fas fa-file-alt"></i>
+              <span>Lihat Laporan</span>
+          </a>
+      </div>
+
+  </div>
+
+  <script src="../js/adminDashboard.js"></script>
+  <script src="../js/reports.js"></script>
+  
+  <script>
+      // 1. Set Nama Admin
+      // Kita ambil dari localStorage yang dikelola adminDashboard.js, tapi parsing aman disini
+      const currentUser = JSON.parse(localStorage.getItem("user"));
+      if(currentUser && document.getElementById("adminName")) {
+          document.getElementById("adminName").innerText = currentUser.name;
+      }
+
+      // 2. Panggil Load Summary (Dari reports.js)
+      // Pastikan fungsi ada sebelum dipanggil untuk menghindari error
+      if (typeof loadSummary === "function") {
+          loadSummary(); 
+      }
+  </script>
+</body>
+</html>

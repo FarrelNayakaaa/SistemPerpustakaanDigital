@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Anggota - Admin</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+          <a href="manage-books.html"><i class="fas fa-book"></i> <span>Kelola Buku</span></a>
+          <a href="members.html" class="active"><i class="fas fa-users"></i> <span>Kelola Anggota</span></a>
+          <a href="../staff/return.html"><i class="fas fa-undo"></i> <span>Pengembalian</span></a>
+          <a href="fines.html"><i class="fas fa-hand-holding-usd"></i> <span>Denda</span></a>
+          <a href="manage-rewards.html"><i class="fas fa-gift"></i> <span>Hadiah</span></a>
+          <a href="reports.html"><i class="fas fa-chart-line"></i> <span>Laporan</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Daftar Anggota</h1>
+          <div class="user-profile">
+              <span id="adminName" style="font-weight:600;">Admin</span>
+          </div>
+      </div>
+
+      <div class="table-responsive">
+          <table class="custom-table" id="memberTable">
+              <thead>
+                  <tr>
+                      <th>ID</th>
+                      <th>Nama Anggota</th>
+                      <th>Email</th>
+                      <th>Bergabung</th>
+                      <th>Status</th>
+                      <th>Aksi</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr><td colspan="6" style="text-align:center; padding:20px;">Memuat data...</td></tr>
+              </tbody>
+          </table>
+      </div>
+
+  </div>
+
+  <script src="../js/manageMembers.js"></script>
+  <script>
+      // Load Nama Admin
+      const u = JSON.parse(localStorage.getItem("user"));
+      if(u) document.getElementById("adminName").innerText = u.name;
+
+      function logout() {
+          if(confirm("Yakin ingin keluar?")) {
+              localStorage.clear();
+              window.location.href = "../login.html";
+          }
+      }
+  </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --harvard-crimson: #A51C30;
+    --dark-bg: #0a0a0a;
+    --text-white: #ffffff;
+    --text-gray: #888888;
+    --input-line: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Mencegah scroll */
+}
+
+/* LAYOUT UTAMA: SPLIT SCREEN */
+.split-screen {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* SISI KIRI: GAMBAR / DEKORASI */
+.left-pane {
+    flex: 1; /* Mengambil 50% - 60% lebar */
+    background: linear-gradient(rgba(165, 28, 48, 0.4), rgba(0, 0, 0, 0.9)), 
+                url('https://images.unsplash.com/photo-1507842217121-9e93c8aaf27c?q=80&w=1000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+}
+
+.left-pane h1 {
+    font-family: 'Cinzel', serif; /* Font Klasik Mewah */
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.left-pane p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 80%;
+    line-height: 1.6;
+    border-left: 3px solid var(--harvard-crimson);
+    padding-left: 20px;
+}
+
+/* SISI KANAN: FORM */
+.right-pane {
+    flex: 0.8; /* Mengambil sisa lebar (sekitar 40%) */
+    background-color: #0f0f0f; /* Hitam Pekat Elegan */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 80px; /* Jarak kiri kanan agar tidak mepet */
+    position: relative;
+}
+
+/* Agar form tidak terlihat "kotak", kita hapus border/shadow container */
+.form-content {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.form-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--harvard-crimson);
+    margin-bottom: 10px;
+}
+
+.form-header p {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+}
+
+/* INPUT STYLE: CLEAN LINE */
+.input-group {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 1rem;
+    color: var(--text-gray);
+    transition: 0.3s ease;
+    pointer-events: none; /* Agar klik tembus ke input */
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1rem;
+    color: #fff;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--input-line);
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+}
+
+/* Efek Input Aktif */
+input:focus, 
+input:valid {
+    border-bottom: 2px solid var(--harvard-crimson);
+}
+
+/* Label bergerak ke atas saat input diisi/fokus */
+input:focus ~ label,
+input:valid ~ label {
+    top: -20px;
+    font-size: 0.8rem;
+    color: var(--harvard-crimson);
+    font-weight: 600;
+}
+
+/* PASSWORD ICON */
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0;
+    top: 5px;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.toggle-password:hover { color: #fff; }
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid var(--harvard-crimson);
+    color: var(--harvard-crimson);
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: var(--harvard-crimson);
+    color: white;
+    box-shadow: 0 0 20px rgba(165, 28, 48, 0.4);
+}
+
+/* LINKS */
+.form-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.form-footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+.form-footer a:hover {
+    color: var(--harvard-crimson);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* RESPONSIVE UNTUK HP */
+@media (max-width: 768px) {
+    .split-screen { flex-direction: column; }
+    .left-pane { display: none; /* Sembunyikan gambar di HP agar fokus form */ }
+    .right-pane { flex: 1; padding: 40px; }
+}

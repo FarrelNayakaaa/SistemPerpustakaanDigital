@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengembalian Buku - Staff</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>Admin Panel</h2>
+      <div class="menu-items">
+          <a href="../admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+          <a href="../admin/manage-books.html"><i class="fas fa-book"></i> <span>Kelola Buku</span></a>
+          <a href="../admin/members.html"><i class="fas fa-users"></i> <span>Kelola Anggota</span></a>
+          <a href="return.html" class="active"><i class="fas fa-undo"></i> <span>Pengembalian</span></a>
+          <a href="../admin/fines.html"><i class="fas fa-hand-holding-usd"></i> <span>Denda</span></a>
+          <a href="../admin/manage-rewards.html"><i class="fas fa-gift"></i> <span>Hadiah</span></a>
+          <a href="../admin/reports.html"><i class="fas fa-chart-line"></i> <span>Laporan</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Sirkulasi</h1>
+          <div class="user-profile">
+              <span id="staffName" style="font-weight:600;">Staff</span>
+          </div>
+      </div>
+
+      <div class="return-wrapper">
+          
+          <div class="scan-card">
+              <div class="scan-title">Scan / Input Buku</div>
+              
+              <form id="returnForm">
+                  <div class="barcode-group">
+                      <input type="text" id="copyId" class="barcode-input" placeholder="ID BUKU..." required autocomplete="off" autofocus>
+                  </div>
+
+                  <p style="color:#888; font-size:0.9rem; margin-bottom:15px; text-transform:uppercase; letter-spacing:1px;">Kondisi Fisik Buku</p>
+                  
+                  <div class="condition-grid">
+                      <label>
+                          <input type="radio" name="condition" value="good" checked>
+                          <div class="condition-tile">
+                              <i class="fas fa-check-circle"></i>
+                              <span>Baik (Normal)</span>
+                          </div>
+                      </label>
+
+                      <label>
+                          <input type="radio" name="condition" value="damaged">
+                          <div class="condition-tile">
+                              <i class="fas fa-heart-broken"></i>
+                              <span>Rusak / Sobek</span>
+                          </div>
+                      </label>
+
+                      <label>
+                          <input type="radio" name="condition" value="lost">
+                          <div class="condition-tile">
+                              <i class="fas fa-search-minus"></i>
+                              <span>Hilang</span>
+                          </div>
+                      </label>
+                  </div>
+
+                  <button type="submit" class="btn-scan">
+                      Proses Pengembalian
+                  </button>
+              </form>
+          </div>
+
+          <div id="resultBox" class="result-box" style="width:100%;">
+              <div class="result-header">
+                  <i id="resIcon" class="fas fa-check-circle result-icon"></i>
+                  <div class="result-text">
+                      <h3 id="resTitle">Status</h3>
+                      <p id="resMessage">Deskripsi hasil akan muncul di sini.</p>
+                  </div>
+              </div>
+
+              <div id="fineArea" class="fine-tag" style="display:none;">
+                  <span>TERDETEKSI DENDA / GANTI RUGI</span>
+                  <span class="fine-price" id="resFine">Rp 0</span>
+                  <button onclick="window.location.href='../admin/fines.html'" style="background:transparent; border:1px solid #fff; color:white; padding:5px 15px; border-radius:20px; cursor:pointer; margin-top:5px; font-size:0.8rem;">
+                      Bayar Sekarang &rarr;
+                  </button>
+              </div>
+          </div>
+
+      </div>
+
+      <div style="margin-top: 60px; max-width: 900px; margin-left: auto; margin-right: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+              <h3 style="font-family: 'Cinzel', serif; color: white; margin: 0;">
+                  <i class="fas fa-list-ul" style="color: var(--harvard-crimson);"></i> Sedang Dipinjam
+              </h3>
+          </div>
+
+          <div class="search-glass-wrapper" style="margin-bottom: 20px;">
+              <i class="fas fa-search search-icon-deco"></i>
+              <input type="text" id="tableFilter" class="search-input-clean" placeholder="Filter nama member atau judul buku..." autocomplete="off">
+          </div>
+
+          <div class="table-responsive">
+              <table class="custom-table" id="activeLoansTable">
+                  <thead>
+                      <tr>
+                          <th>ID Buku</th>
+                          <th>Peminjam</th>
+                          <th>Judul Buku</th>
+                          <th>Jatuh Tempo</th>
+                          <th>Aksi</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr><td colspan="5" style="text-align:center; padding: 20px;">Memuat data...</td></tr>
+                  </tbody>
+              </table>
+          </div>
+      </div>
+
+  </div>
+
+  <script src="../js/returnBook.js"></script>
+  <script>
+      const u = JSON.parse(localStorage.getItem("user"));
+      if(u) document.getElementById("staffName").innerText = u.name;
+
+      function logout() {
+          if(confirm("Yakin ingin keluar?")) {
+              localStorage.clear();
+              window.location.href = "../login.html";
+          }
+      }
+  </script>
+</body>
+</html>

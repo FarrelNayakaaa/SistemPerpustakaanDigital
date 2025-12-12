@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Profil Saya - E-Library</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+      <h2>E-Library</h2>
+      <div class="menu-items">
+          <a href="dashboard.html"><i class="fas fa-home"></i> <span>Dashboard</span></a>
+          <a href="katalog.html"><i class="fas fa-book"></i> <span>Katalog Buku</span></a>
+          <a href="pinjaman.html"><i class="fas fa-book-reader"></i> <span>Pinjaman Aktif</span></a>
+          <a href="riwayat.html"><i class="fas fa-history"></i> <span>Riwayat</span></a>
+          <a href="denda.html"><i class="fas fa-money-bill-wave"></i> <span>Tagihan</span></a>
+          <a href="reward.html"><i class="fas fa-gift"></i> <span>Reward</span></a>
+          <a href="profil.html" class="active"><i class="fas fa-user"></i> <span>Profil Saya</span></a>
+      </div>
+      <div class="sidebar-footer">
+          <button class="btn-logout" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+      </div>
+  </div>
+
+  <div class="main-content">
+      
+      <div class="header-top">
+          <h1>Pengaturan Akun</h1>
+          <div class="user-profile">
+              <span id="headerName" style="font-weight:600;">Member</span>
+          </div>
+      </div>
+
+      <div class="profile-container">
+          
+          <div class="profile-card-left">
+              <div class="profile-avatar">
+                  <i class="fas fa-user"></i>
+              </div>
+              <div class="profile-name" id="dispName">Loading...</div>
+              <span class="profile-role">Library Member</span>
+
+              <div class="profile-stat-row">
+                  <span>ID Anggota</span>
+                  <span id="dispCode">-</span>
+              </div>
+              <div class="profile-stat-row">
+                  <span>Bergabung</span>
+                  <span id="dispJoin">-</span>
+              </div>
+              <div class="profile-stat-row">
+                  <span>Total Poin</span>
+                  <span id="dispPoints" style="color:var(--crimson-glow);">0</span>
+              </div>
+              <div class="profile-stat-row" style="border-bottom:none;">
+                  <span>NIK</span>
+                  <span id="dispNik">-</span>
+              </div>
+          </div>
+
+          <div class="profile-card-right">
+              
+              <h3 class="form-section-title"><i class="fas fa-edit"></i> Edit Informasi</h3>
+              <form id="profileForm">
+                  <div class="profile-form-group">
+                      <label>Nama Lengkap</label>
+                      <input type="text" id="name" required>
+                  </div>
+                  <div class="profile-form-group">
+                      <label>Email (Read-only)</label>
+                      <input type="email" id="email" disabled>
+                  </div>
+                  <div class="profile-form-group">
+                      <label>Nomor Telepon</label>
+                      <input type="text" id="phone" placeholder="08...">
+                  </div>
+                  <div class="profile-form-group">
+                      <label>Alamat</label>
+                      <textarea id="address" rows="3" placeholder="Alamat lengkap..."></textarea>
+                  </div>
+                  <button type="submit" class="btn-save-profile">Simpan Perubahan</button>
+              </form>
+
+              <br><br>
+
+              <h3 class="form-section-title" style="color:#dc3545; border-color:#dc3545;">
+                  <i class="fas fa-lock"></i> Keamanan
+              </h3>
+              <form id="passwordForm">
+                  <div class="profile-form-group">
+                      <label>Password Lama</label>
+                      <input type="password" id="current_password" required>
+                  </div>
+                  <div class="profile-form-group">
+                      <label>Password Baru</label>
+                      <input type="password" id="new_password" required minlength="6">
+                  </div>
+                  <button type="submit" class="btn-save-profile btn-danger">Ganti Password</button>
+              </form>
+
+          </div>
+
+      </div>
+
+  </div>
+
+  <script src="../js/profile.js"></script>
+</body>
+</html>
